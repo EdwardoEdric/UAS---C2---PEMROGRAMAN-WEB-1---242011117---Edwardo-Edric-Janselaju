@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Member - Myshoe.com</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>MyShoe.com</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="produk.html">Produk</a>
+            <a href="register.html">Daftar</a>
+            <a href="profil.html">Profil</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+    <main>
+        <div class="form-center">
+            <div class="form-container">
+                <h2>Profil Member</h2>
+                
+                <div id="belum-login" class="notifikasi-info">
+                    <p>Anda belum login. Silakan <a href="register.html">daftar atau login terlebih dahulu</a></p>
+                </div>
+                
+                <div id="profil-content" style="display: none;">
+                    <div class="profil-info">
+                        <h3>Informasi Akun Anda</h3>
+                        <div id="profil-data"></div>
+                        <button onclick="toggleEditMode()" class="btn-edit">Edit Profil</button>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                    </div>
+                    
+                    <div id="form-edit" style="display: none;">
+                        <h3>Edit Profil</h3>
+                        <form class="form-edit-profil" id="formEditProfil">
+                            <label for="edit-nama">Nama Lengkap:</label>
+                            <input type="text" id="edit-nama" name="nama" required>
+                            
+                            <label for="edit-email">Email:</label>
+                            <input type="email" id="edit-email" name="email" required>
+                            
+                            <label for="edit-nomor_telepon">Nomor Telepon:</label>
+                            <input type="tel" id="edit-nomor_telepon" name="nomor_telepon" required>
+                            
+                            <label for="edit-alamat">Alamat:</label>
+                            <textarea id="edit-alamat" name="alamat" rows="4" required></textarea>
+                            
+                            <label for="edit-password">Password Baru (kosongkan jika tidak ingin mengubah):</label>
+                            <input type="password" id="edit-password" name="password">
+                            
+                            <label for="edit-konfirmasi_password">Konfirmasi Password Baru:</label>
+                            <input type="password" id="edit-konfirmasi_password" name="konfirmasi_password">
+                            
+                            <div class="button-group">
+                                <button type="submit" class="btn-simpan">Simpan Perubahan</button>
+                                <button type="button" onclick="toggleEditMode()" class="btn-batal">Batal</button>
+                            </div>
+                            <p id="pesan-edit" class="pesan"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        &copy; 2025 MyShoe.com
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

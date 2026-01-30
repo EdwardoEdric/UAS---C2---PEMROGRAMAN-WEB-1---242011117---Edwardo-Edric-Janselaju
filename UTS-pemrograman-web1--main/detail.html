@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Produk - MyShoe.com</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>MyShoe.com</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="produk.html">Produk</a>
+            <a href="register.html">Daftar</a>
+            <a href="profil.html">Profil</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+    <main>
+        <div id="product-detail-container">
+            <!-- Konten akan diisi oleh JavaScript berdasarkan query params -->
+        </div>
+    </main>
+    <script>
+        // Data produk (sesuaikan dengan produk di produk.html)
+        const products = {
+            sport: [
+                {id: '1', name: 'Sepatu Sport Pria - Model A', price: 'Rp 350.000', img: 'media/images.jpeg', desc: 'Bahan berkualitas, nyaman dipakai untuk aktivitas sehari-hari maupun olahraga.', sizes: ['39','40','41','42']},
+                {id: '2', name: 'Sepatu Sport Pria - Model B', price: 'Rp 370.000', img: 'media/hamlin-0057-1306603-1.webp', desc: 'Desain sporty, sol empuk dan tahan lama.', sizes: ['39','40','41','42']},
+                {id: '3', name: 'Sepatu Sport Pria - Model C', price: 'Rp 390.000', img: 'media/sepatu index.avif', desc: 'Teknologi peredam benturan untuk lari dan latihan.', sizes: ['39','40','41','42']},
+                {id: '4', name: 'Sepatu Sport Pria - Model D', price: 'Rp 360.000', img: 'media/images.jpeg', desc: 'Cocok untuk gym dan aktivitas harian.', sizes: ['39','40','41','42']},
+                {id: '5', name: 'Sepatu Sport Pria - Model E', price: 'Rp 340.000', img: 'media/hamlin-0057-1306603-1.webp', desc: 'Ringan dan bernapas, ideal untuk latihan intens.', sizes: ['39','40','41','42']},
+                {id: '6', name: 'Sepatu Sport Pria - Model F', price: 'Rp 400.000', img: 'media/sepatu index.avif', desc: 'Kualitas premium dan desain modern.', sizes: ['39','40','41','42']}
+            ],
+            casual: [
+                {id: '1', name: 'Sepatu Casual Wanita - Model A', price: 'Rp 420.000', img: 'media/download.jpeg', desc: 'Desain trendy, cocok untuk hangout dan acara santai.', sizes: ['36','37','38','39']},
+                {id: '2', name: 'Sepatu Casual Wanita - Model B', price: 'Rp 440.000', img: 'media/casual 1.jpeg', desc: 'Material ringan dan nyaman.', sizes: ['36','37','38','39']},
+                {id: '3', name: 'Sepatu Casual Wanita - Model C', price: 'Rp 400.000', img: 'media/casual 2.jpeg', desc: 'Model simpel dan elegan untuk keseharian.', sizes: ['36','37','38','39']},
+                {id: '4', name: 'Sepatu Casual Wanita - Model D', price: 'Rp 430.000', img: 'media/casual 3.jpeg', desc: 'Cocok dipadukan dengan berbagai outfit.', sizes: ['36','37','38','39']},
+                {id: '5', name: 'Sepatu Casual Wanita - Model E', price: 'Rp 410.000', img: 'media/casual 5.jpeg', desc: 'Nyaman dipakai seharian.', sizes: ['36','37','38','39']},
+                {id: '6', name: 'Sepatu Casual Wanita - Model F', price: 'Rp 450.000', img: 'media/casual 6.jpeg', desc: 'Detail jahitan rapi, tahan lama.', sizes: ['36','37','38','39']}
+            ],
+            kids: [
+                {id: '1', name: 'Sepatu Anak-anak - Model A', price: 'Rp 250.000', img: 'media/images (1).jpeg', desc: 'Ringan, warna ceria, dan aman untuk anak-anak aktif.', sizes: ['30','31','32','33']},
+                {id: '2', name: 'Sepatu Anak-anak - Model B', price: 'Rp 260.000', img: 'media/anak 1.jpeg', desc: 'Sol lembut dan anti-selip.', sizes: ['30','31','32','33']},
+                {id: '3', name: 'Sepatu Anak-anak - Model C', price: 'Rp 240.000', img: 'media/anak 2.jpeg', desc: 'Mudah dipakai dan dilepas.', sizes: ['30','31','32','33']},
+                {id: '4', name: 'Sepatu Anak-anak - Model D', price: 'Rp 255.000', img: 'media/anak 3.jpeg', desc: 'Cocok untuk bermain di luar.', sizes: ['30','31','32','33']},
+                {id: '5', name: 'Sepatu Anak-anak - Model E', price: 'Rp 230.000', img: 'media/anak 4.jpeg', desc: 'Warna cerah dan motif lucu.', sizes: ['30','31','32','33']},
+                {id: '6', name: 'Sepatu Anak-anak - Model F', price: 'Rp 270.000', img: 'media/anak 5.jpeg', desc: 'Bahan lembut dan nyaman.', sizes: ['30','31','32','33']}
+            ]
+        };
+
+        function getParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        function renderProduct(product) {
+            const container = document.getElementById('product-detail-container');
+            container.innerHTML = '';
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'detail-produk';
+
+            const img = document.createElement('img');
+            img.src = product.img;
+            img.alt = product.name;
+
+            const info = document.createElement('div');
+            const h2 = document.createElement('h2');
+            h2.textContent = product.name;
+            const price = document.createElement('p');
+            price.textContent = 'Harga: ' + product.price;
+            const desc = document.createElement('p');
+            desc.textContent = product.desc;
+
+            const form = document.createElement('form');
+            form.className = 'form-beli';
+
+            const labelSize = document.createElement('label');
+            labelSize.setAttribute('for', 'ukuran');
+            labelSize.textContent = 'Ukuran:';
+            const select = document.createElement('select');
+            select.id = 'ukuran';
+            select.name = 'ukuran';
+            product.sizes.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s;
+                opt.textContent = s;
+                select.appendChild(opt);
+            });
+
+            const labelQty = document.createElement('label');
+            labelQty.setAttribute('for', 'jumlah');
+            labelQty.textContent = 'Jumlah:';
+            const qty = document.createElement('input');
+            qty.type = 'number';
+            qty.id = 'jumlah';
+            qty.name = 'jumlah';
+            qty.min = '1';
+            qty.value = '1';
+
+            const labelNote = document.createElement('label');
+            labelNote.setAttribute('for', 'catatan');
+            labelNote.textContent = 'Catatan Tambahan:';
+            const note = document.createElement('input');
+            note.type = 'text';
+            note.id = 'catatan';
+            note.name = 'catatan';
+            note.placeholder = '(opsional)';
+
+            const btn = document.createElement('button');
+            btn.type = 'submit';
+            btn.textContent = 'Beli Sekarang';
+
+            form.appendChild(labelSize);
+            form.appendChild(select);
+            form.appendChild(labelQty);
+            form.appendChild(qty);
+            form.appendChild(labelNote);
+            form.appendChild(note);
+            form.appendChild(btn);
+
+            const back = document.createElement('p');
+            back.innerHTML = '<a href="produk.html">&larr; Kembali ke daftar produk</a>';
+
+            info.appendChild(h2);
+            info.appendChild(price);
+            info.appendChild(desc);
+            info.appendChild(form);
+            info.appendChild(back);
+
+            wrapper.appendChild(img);
+            wrapper.appendChild(info);
+            container.appendChild(wrapper);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const category = getParam('category');
+            const id = getParam('id');
+            if (!category || !id || !products[category]) {
+                document.getElementById('product-detail-container').innerHTML = '<p>Produk tidak ditemukan. <a href="produk.html">Kembali ke produk</a></p>';
+                return;
+            }
+            const prod = products[category].find(p => p.id === id);
+            if (!prod) {
+                document.getElementById('product-detail-container').innerHTML = '<p>Produk tidak ditemukan di kategori tersebut. <a href="produk.html">Kembali ke produk</a></p>';
+                return;
+            }
+            renderProduct(prod);
+        });
+    </script>
+    <footer>
+        &copy; 2025 MyShoe.com
+    </footer>
+</body>
+</html>
